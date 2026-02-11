@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜心彩票 - 为爱摇号</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>💖 甜心彩票屋 💖</h1>
+            <p>用爱的纪念日，遇见幸运惊喜</p>
+        </header>
+
+        <main>
+            <section class="controls glass-panel">
+                <div class="input-group">
+                    <label>🎂 你的生日</label>
+                    <input type="date" id="userBirthday">
+                </div>
+
+                <div class="input-group">
+                    <label>💑 恋人/重要的人生日</label>
+                    <input type="date" id="partnerBirthday">
+                </div>
+
+                <div class="input-group">
+                    <label>📅 纪念日 (相恋/结婚)</label>
+                    <input type="date" id="anniversaryDate">
+                </div>
+
+                <div class="mode-selector">
+                    <label>✨ 选择生成模式</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="genMode" value="direct" checked onchange="setMode('direct')">
+                            <span>💖 爱的直选</span>
+                            <small>(直接包含日期数字)</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="genMode" value="seed" onchange="setMode('seed')">
+                            <span>🍀 幸运种子</span>
+                            <small>(日期化作好运魔法)</small>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="lottery-type-selector">
+                    <button class="type-btn active" data-type="ssq" onclick="setGame('ssq')">🔴🔵 双色球</button>
+                    <button class="type-btn" data-type="dlt" onclick="setGame('dlt')">🟡🔵 大乐透</button>
+                </div>
+
+                <button class="generate-btn" onclick="generateLottery()">
+                    ✨ 生成爱的号码 ✨
+                </button>
+            </section>
+
+            <section class="result-display glass-panel">
+                <div id="balls-container" class="balls-container">
+                    <!-- Balls will be injected here -->
+                    <div class="placeholder-text">等待好运降临...</div>
+                </div>
+                <div id="message-box" class="message-box"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 💗 & 🍀</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
